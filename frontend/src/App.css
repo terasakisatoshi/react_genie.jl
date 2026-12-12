@@ -1,38 +1,129 @@
-.App {
-  text-align: center;
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17243b;
+  background: #f3f6fb;
+  line-height: 1.55;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.page {
+  width: min(100% - 2rem, 40rem);
+  margin: clamp(2rem, 10vh, 7rem) auto;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+
+.page > header p {
+  margin-top: 0.65rem;
+  color: #4b5c76;
+}
+
+.connection {
+  margin-top: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  border: 1px solid #d7e0ed;
+  border-radius: 1rem;
+}
+
+.connection-heading,
+.actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.75rem 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+.connection-heading {
+  justify-content: space-between;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+h2 {
+  font-size: 1.25rem;
+}
+
+code {
+  color: #33466a;
+  background: #edf2fa;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.35rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+dl div {
+  background: #f3f6fb;
+  padding: 0.85rem;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+dt {
+  color: #4b5c76;
+  font-size: 0.875rem;
+}
+
+dd {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+button {
+  font: inherit;
+  font-weight: 650;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: #244eaf;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  background: #193c8d;
+}
+
+button:focus-visible {
+  outline: 3px solid #244eaf;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  color: #fff;
+  background: #57698b;
+  cursor: wait;
+}
+
+.status {
+  color: #4b5c76;
+  font-size: 0.9rem;
+}
+
+.status[data-state='success'] {
+  color: #126642;
+}
+
+.status[data-state='error'] {
+  color: #a12a2a;
 }
