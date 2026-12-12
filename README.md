@@ -62,3 +62,15 @@ npm --prefix frontend audit --audit-level=moderate
 ```
 
 GitHub Actions runs these checks on pull requests and on `main`. Dependabot checks npm, Julia, and GitHub Actions weekly. Commit `backend/Manifest.toml` and `frontend/package-lock.json` whenever dependency updates change them.
+
+## Antivirus alerts and security reports
+
+If an antivirus flags a source ZIP, keep protection enabled and leave the file quarantined. Microsoft Defender shows the detection details in [Windows Security Protection History](https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app).
+
+Use the repository's [private security report form](https://github.com/terasakisatoshi/react_genie.jl/security/advisories/new) to share the details you have.
+
+- The download URL and commit SHA, if known. A branch URL such as `main` points to different contents as the branch changes.
+- The detection name, timestamp with time zone, and whether the alert appeared during download, extraction, or execution.
+- The affected file path inside the archive and the ZIP's SHA-256, if already available. Redact personal paths and identifiers from screenshots or logs.
+
+If you suspect a false positive and can safely provide the original file, use [Microsoft's file submission form](https://www.microsoft.com/en-us/wdsi/filesubmission) for analysis.
