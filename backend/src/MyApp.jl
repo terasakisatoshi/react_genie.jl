@@ -7,9 +7,9 @@ using Genie.Router: route
 
 stack() = json((frontend = "React", backend = "Julia"))
 
-function handle_request(request)
+function handle_request(request, route_request = Genie.Server.setup_http_listener)
     response = if request.method in ("GET", "HEAD")
-        result = Genie.Server.setup_http_listener(request)
+        result = route_request(request)
         if result.status == 404
             json((error = "Not found",); status = 404)
         elseif result.status >= 500
