@@ -1,0 +1,30 @@
+{
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 10s
+			idle 30s
+		}
+		max_header_size 16KB
+	}
+}
+
+{$SITE_ADDRESS:http://127.0.0.1:8080} {
+	bind {$SITE_BIND:127.0.0.1}
+	header {
+		-Server
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+	}
+
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle {
+		root * frontend/dist
+		file_server
+	}
+}

@@ -1,1 +1,2 @@
-"/Applications/Julia-1.7.app/Contents/Resources/julia/bin/julia" --color=yes --depwarn=no --project=@. -q -i -- "%~dp0..\bootstrap.jl" s %*
+@echo off
+julia --startup-file=no --project="%~dp0.." "%~dp0..\bootstrap.jl"
