@@ -142,10 +142,10 @@ version = "6.3.0+2"
 
 [[deps.Genie]]
 deps = ["ArgParse", "Base64", "Compat", "Dates", "Distributed", "DotEnv", "EzXML", "FilePathsBase", "HTTP", "HttpCommon", "Inflector", "JSON", "JuliaFormatter", "Logging", "LoggingExtras", "LoweredCodeUtils", "MIMEs", "Markdown", "Millboard", "Nettle", "OrderedCollections", "Pkg", "REPL", "Random", "Reexport", "Revise", "SHA", "Serialization", "Sockets", "UUIDs", "Unicode", "XML2_jll", "YAML"]
-git-tree-sha1 = "401ae787dff738c4b97bacf3666e12f70c3225c4"
+git-tree-sha1 = "1dbc3c155d8c12471801b4ee35a8d093050ffc27"
 registries = "General"
 uuid = "c43c736e-a2d1-11e8-161f-af95117fbd1e"
-version = "6.4.1"
+version = "6.4.2"
 
 [[deps.Glob]]
 git-tree-sha1 = "246c628cec062230b7d183aab88841fa94fcabe9"
